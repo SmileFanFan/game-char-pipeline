@@ -1,0 +1,83 @@
+{
+  "_说明": "全局风格模板（空白项目用）。所有角色共用：提示词 = 这里的模板 + 角色设定 + 动作库。先按 SKILL.md 第 2 步改写 real.style / real.rules，出一张满意的写实图后把它放进 style/ 设为样张。占位符写法：{name}、{appearance} 等，对应 fields 里的 key。",
+  "project": {
+    "name": "我的游戏"
+  },
+  "models": [
+    {
+      "id": "mock",
+      "provider": "mock",
+      "label": "Mock 演示",
+      "note": "不联网、不花钱，出占位图，用来熟悉流程"
+    },
+    {
+      "id": "gpt-image",
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "label": "GPT Image",
+      "note": "OpenAI 兼容图片接口；支持多张参考图和透明底",
+      "transparent_param": true,
+      "quality": "high"
+    }
+  ],
+  "fields": [
+    {"key": "name", "label": "角色名", "type": "input", "width": 1, "required": true},
+    {"key": "origin", "label": "原型 / 出处", "type": "input", "width": 1, "hint": "神话、动物、职业或概念"},
+    {"key": "gender", "label": "性别", "type": "select", "options": ["女", "男"], "width": 1},
+    {"key": "faction", "label": "阵营", "type": "input", "width": 1},
+    {"key": "weapon_type", "label": "游戏武器类型", "type": "select", "width": 1, "hint": "决定游戏内攻击方式"},
+    {"key": "weapon_name", "label": "设计武器", "type": "input", "width": 1, "hint": "立绘里实际画的武器"},
+    {"key": "role", "label": "定位", "type": "input", "width": 2},
+    {"key": "gender_desc", "label": "年龄 · 体型 · 气质", "type": "text", "rows": 2, "width": 2, "hint": "必须写明成年", "required": true},
+    {"key": "palette", "label": "主色调", "type": "text", "rows": 2, "width": 2, "hint": "3～4 个主色 + 1 个点缀色", "required": true},
+    {"key": "appearance", "label": "外貌（辨识特征）", "type": "text", "rows": 3, "width": 2, "hint": "发型发色、瞳色、额饰、耳角尾翼", "required": true},
+    {"key": "outfit", "label": "服装", "type": "text", "rows": 3, "width": 2, "required": true},
+    {"key": "weapon_desc", "label": "武器造型", "type": "text", "rows": 2, "width": 2},
+    {"key": "keep", "label": "Q版必须保留的特征", "type": "text", "rows": 2, "width": 2, "hint": "写实和 Q 版像不像同一人全靠它", "required": true},
+    {"key": "head_hint", "label": "头像特例", "type": "text", "rows": 2, "width": 2, "hint": "可选"},
+    {"key": "pose_real_text", "label": "写实专属动作", "type": "text", "rows": 3, "width": 2},
+    {"key": "pose_q_text", "label": "Q版专属动作", "type": "text", "rows": 3, "width": 2}
+  ],
+  "weapon_types": {
+    "剑": "近战，普攻单体",
+    "枪": "近战，普攻贯穿一列",
+    "弓": "远程，普攻随机目标",
+    "法器": "远程，普攻后排单体"
+  },
+  "real": {
+    "ratio": "3:4",
+    "default_model": "gpt-image",
+    "style_ref": "",
+    "style": "二次元手游的二维手绘厚涂卡面，全身立绘。成年动漫人体比例，五官简练、眼神传神。用有粗细变化的深色线条立形，色彩厚实不透明，以清楚的亮面、中间色和暗面塑形，衣褶转折画成硬边阴影。头发按有体积的发束画，金属只在棱角落几笔锐亮反光。沿受光外缘择段提亮，缩小看先读到脸、剪影和武器。",
+    "rules": "单人全身尽量撑满竖幅，头顶、足尖、武器两端都留窄边。让角色自己的主色形成大色块，最亮的点色只落在焦点。均匀近白底，无场景、地面、投影、卡框、文字或水印。特效贴近武器或身体。避免照片质感和写实 3D 渲染。",
+    "template": "为游戏绘制独立角色「{name}」，以{origin}为原型的成年人物，{gender_desc}。\n外貌与标志特征：{appearance}\n服装：{outfit}\n武器：{weapon_name}，具体造型为{weapon_desc}。动作：{pose}\n本角色专属配色：{palette}。\n统一画法：{style}\n构图：{rules}",
+    "template_with_style_ref": "",
+    "ref_instruction": "随附图片是同系列的画风样张。只借用线条轻重、明暗分块、材质笔触及轮廓提亮的方式。另起草图画出上述角色。脸型、发色、衣装、武器、配色和姿态以文字设定为准，样张独有的造型不移植。",
+    "edit_template": "参考图是角色「{name}」已经定稿的写实立绘。请在这张图的基础上只做下面的局部修改，除此之外的一切保持不变：人物长相、发型、服装、武器、动作、构图、画风、配色和纯色背景都不要改。\n修改内容：{edit}",
+    "transparent": false
+  },
+  "q": {
+    "ratio": "3:4",
+    "default_model": "gpt-image",
+    "style_ref": "",
+    "style": "二维动画里的小人，全身约 2.3 头身。圆而宽的头、饱满的脸颊、小鼻小嘴、短短的手脚。用清楚的深色外轮廓圈住大形，每种材质只画一个底色和一块硬边阴影。皮肤平涂。",
+    "rules": "身体约 3/4 侧转，脸和胸口朝向观者。摆出有张力的战斗起手式，武器收在身体剪影附近，不向画面一侧长长伸出。竖构图，重心落在画面中轴。省去发丝、暗纹刺绣、渐变光效及粒子。单人全身、透明背景、四周留边，无文字、卡框和地面投影。",
+    "template": "把参考图中的「{name}」重新设计成在小尺寸下也能看清的 Q 版战斗角色。\n角色识别线索：{keep}。用发型轮廓、招牌特征、服装主色和手中武器认出本人，细节合并成大形。\n动作：{pose}\n画法：{style}\n{rules}",
+    "template_with_style_ref": "画一张在小尺寸下也能看清的 Q 版战斗角色。第 2 张图是最终画法，照它的头身比、五官画法和平涂方式作画。第 1 张图提供角色「{name}」的身份和主色。样张中的发型、服装和姿势都属于样张角色，不要移植。\n角色识别线索：{keep}。用发型轮廓、招牌特征、服装主色和手中武器认出本人，细节合并成大形。\n动作：{pose}\n画法：{style}\n{rules}",
+    "ref_instruction": "",
+    "edit_template": "参考图是 Q 版战斗角色「{name}」已经出好的版本。请在这张图的基础上只修正下面写的地方，除此之外的一切保持不变：角色长相、表情、发型、服装、配色、画风、武器造型、整体姿势、构图和大小都不要改，背景保持完全透明，无文字。\n需要修正：{edit}",
+    "transparent": true
+  },
+  "head": {
+    "ratio": "1:1",
+    "default_model": "gpt-image",
+    "style_ref": "",
+    "style": "Q 版二维动画大眼脸，用清楚的深色轮廓线、大片平涂和一块硬边阴影。省去碎发丝、细纹和微小配件，缩到 84×84 像素时仍能看清五官并一眼认出本人。",
+    "rules": "单人正方形 1:1 大头特写，透明背景。脸正面或 3/4 侧转，视线看向观者；脸宽占画面约六至七成，肩膀最多露一点。招牌头面特征（耳、角、额饰、发饰）的可辨部分必须留在画面内。不要画武器、手或全身，不加场景、卡框、文字或水印。",
+    "template": "给「{name}」画一张独立角色头像。第 1 张参考图只提供人物身份：脸、发型、配色和招牌特征。重新构图成大头特写，不沿用立绘的动作、武器或全身构图。\n角色识别线索：{keep}\n外貌：{appearance}\n画法：{style}\n构图：{rules}{head_hint}",
+    "template_with_style_ref": "",
+    "ref_instruction": "第 2 张参考图只借 Q 版画法：眼睛、线条、平涂和硬边阴影。不要移植样张的角色身份、发型、配饰或姿态。",
+    "edit_template": "参考图是角色「{name}」已经出好的头像。请在这张图的基础上只修正下面写的地方，其余保持不变，背景保持完全透明，无文字。\n需要修正：{edit}",
+    "transparent": true
+  }
+}

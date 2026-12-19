@@ -1,0 +1,7 @@
+workspace/
+.env
+__pycache__/
+*.pyc
+.venv/
+*.local.*
+/tmp/

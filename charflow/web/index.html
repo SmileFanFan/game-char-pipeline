@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>立绘流水线</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b class="seal">绘</b><h1>立绘流水线</h1><span id="project" class="tag"></span></div>
+    <nav><button data-act="page" data-id="chars">角色</button><button data-act="page" data-id="poses">动作库</button><button data-act="page" data-id="style">全局风格</button></nav>
+    <div class="tools">
+      <span id="mock" class="tag amber" hidden>演示模式 · 不调用付费接口</span>
+      <button data-act="queue">生成队列 <b id="count">0</b></button>
+      <a class="btn" href="/api/download/picks" download>下载定稿</a>
+      <button data-act="theme" title="切换深浅色" aria-label="切换深浅色" id="theme">☾</button>
+      <section id="queue" hidden></section>
+    </div>
+  </div>
+</header>
+<main><aside hidden><div class="between"><h3>角色名册</h3><small id="total"></small></div>
+  <input id="search" type="search" placeholder="搜索角色名、原型或标识">
+  <div id="roster"></div><button class="new" data-act="new">＋ 新建角色</button>
+</aside><article id="view">正在打开项目…</article></main>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+</body>
+</html>
