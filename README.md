@@ -34,7 +34,7 @@ tests/                    测试
 需要 Python 3.9 或更新版本。
 
 ```bash
-git clone <本仓库地址> game-char-pipeline
+git clone https://github.com/SmileFanFan/game-char-pipeline.git game-char-pipeline
 cd game-char-pipeline
 pip install -r requirements.txt
 ```
@@ -112,7 +112,7 @@ Skill 就是这个仓库根目录的 `SKILL.md`。把**整个仓库文件夹**�
 - 只给某个项目用：放到该项目的 `.claude/skills/game-char-pipeline/`
 
 ```bash
-git clone <本仓库地址> ~/.claude/skills/game-char-pipeline
+git clone https://github.com/SmileFanFan/game-char-pipeline.git ~/.claude/skills/game-char-pipeline
 ```
 
 重新打开 Claude Code 后，直接说「用 game-char-pipeline 帮我设计 5 个武侠角色」，或输入 `/game-char-pipeline`。
@@ -124,7 +124,7 @@ git clone <本仓库地址> ~/.claude/skills/game-char-pipeline
 - 只给某个仓库用：放到仓库里的 `.agents/skills/game-char-pipeline/`
 
 ```bash
-git clone <本仓库地址> ~/.agents/skills/game-char-pipeline
+git clone https://github.com/SmileFanFan/game-char-pipeline.git ~/.agents/skills/game-char-pipeline
 ```
 
 重启 Codex 后，任务描述和 Skill 对得上时它会自动使用；也可以输入 `$game-char-pipeline` 点名，或用 `/skills` 查看。
