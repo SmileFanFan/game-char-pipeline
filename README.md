@@ -153,5 +153,4 @@ python scripts/scan_sensitive.py --deny-file ../my-denylist.txt
 
 ## 许可证
 
-- 代码、`SKILL.md`、模板和文档：[MIT](LICENSE)。
-- `examples/shanhai/` 里的示例图片：**（待定）**。
+代码、`SKILL.md`、模板、文档，以及 `examples/shanhai/` 和 `docs/images/` 里的示例图片，都按 [MIT](LICENSE) 发布。
